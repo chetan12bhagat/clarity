@@ -7,6 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description:
       "Previous year question papers, unit-wise syllabi, and lab practicals for engineering students.",
     start_url: "/home",
+    scope: "/",
     display: "standalone",
     background_color: "#faf8f5",
     theme_color: "#2c5e52",

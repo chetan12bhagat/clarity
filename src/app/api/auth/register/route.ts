@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sanitizeRegistrationRole } from "@/lib/auth/security";
+import { absoluteUrl } from "@/lib/site";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createServerSupabase } from "@/lib/supabase/server";
 
@@ -42,13 +43,12 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Authentication service unavailable." }, { status: 503 });
     }
 
-    const origin = request.nextUrl.origin;
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
         data: { full_name: fullName },
-        emailRedirectTo: `${origin}/auth/callback`,
+        emailRedirectTo: absoluteUrl("/auth/callback"),
       },
     });
 

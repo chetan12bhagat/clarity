@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Eye, EyeOff, ShieldCheck } from "lucide-react";
 import { createBrowserSupabase } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { absoluteUrl } from "@/lib/site";
 import { BrandLogo } from "@/components/brand-logo";
 import { ErrorState } from "@/components/ui/state-blocks";
 
@@ -88,7 +89,7 @@ export function LoginForm({ demoAccounts }: { demoAccounts?: DemoAccountOption[]
     setLoading(true);
     const { error: oauthError } = await supabase.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: `${window.location.origin}/auth/callback` },
+      options: { redirectTo: absoluteUrl("/auth/callback") },
     });
     if (oauthError) {
       setError("Could not start Google sign-in. Please try again.");
@@ -108,7 +109,7 @@ export function LoginForm({ demoAccounts }: { demoAccounts?: DemoAccountOption[]
       return;
     }
     const { error: resetErr } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: `${window.location.origin}/login`,
+      redirectTo: absoluteUrl("/login"),
     });
     if (resetErr) {
       setError("Could not send password reset email. Please check your address.");

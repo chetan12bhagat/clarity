@@ -80,6 +80,31 @@ To test Student, Medical Student, Faculty Admin, and Super Admin logins without 
    ```
    Open [http://localhost:3000](http://localhost:3000).
 
+## Changing the domain
+
+1. Add the new domain in **Vercel** under **Settings → Domains**, and set it as production.
+2. Update `NEXT_PUBLIC_SITE_URL` in Vercel environment variables (no trailing slash, `https://`) and redeploy.
+3. In **Supabase**, update **Authentication → URL Configuration**: **Site URL** and **Redirect URLs**.
+4. In **Google Cloud Console**, update **Authorized JavaScript origins** and **Authorized redirect URIs** for Google sign-in.
+5. Add the old domain to `OLD_HOSTS` (comma-separated) so visitors get a `308` permanent redirect to the new domain.
+6. Re-share any saved links.
+
+## Environment Variables
+
+| Variable | Example Value | Purpose |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | `https://clarity-aiher.vercel.app` | Canonical site URL (no trailing slash) |
+| `OLD_HOSTS` | `clarity-old.vercel.app` | Comma-separated old hosts to `308` redirect |
+| `ADDITIONAL_REDIRECT_URLS` | `https://staging.aiher.edu` | Extra allowed auth redirect origins |
+| `NEXT_PUBLIC_SUPABASE_URL` | `https://xyz.supabase.co` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `eyJ...` | Supabase public anon key |
+| `SUPABASE_SERVICE_ROLE_KEY` | `eyJ...` | Server-only admin & audit log key |
+| `ADMIN_SEED_EMAIL` | `admin@aiher.edu` | First admin email for `scripts/seed-admin.mjs` |
+| `JUDGE0_URL` | `https://ce.judge0.com` | Judge0 CE API base URL |
+| `JUDGE0_API_KEY` | `your-key` | Optional RapidAPI / Judge0 auth token |
+| `DEMO_MODE` | `false` | Enables demo login helper (dev only) |
+| `DEMO_ALLOWED_SUPABASE_URL` | `https://dev.supabase.co` | Allowlist guard for `npm run seed:demo` |
+
 ## Deploy to Vercel
 
 1. Push the repository to GitHub/GitLab/Bitbucket and import it in Vercel.

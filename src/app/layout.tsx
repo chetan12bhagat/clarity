@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, JetBrains_Mono, Playfair_Display } from "next/font/google";
 import { PreferencesProvider } from "@/components/preferences-provider";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -23,12 +24,29 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Clarity | AIHER Wardha study companion",
     template: "%s | Clarity — AIHER Wardha",
   },
   description:
     "Previous year papers, syllabus and practicals for every medical and engineering programme at AIHER, in one calm place.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    title: "Clarity | AIHER Wardha study companion",
+    description:
+      "Previous year papers, syllabus and practicals for every medical and engineering programme at AIHER, in one calm place.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Clarity | AIHER Wardha study companion",
+    description:
+      "Previous year papers, syllabus and practicals for every medical and engineering programme at AIHER, in one calm place.",
+  },
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,

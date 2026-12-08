@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Eye, EyeOff } from "lucide-react";
 import { createBrowserSupabase } from "@/lib/supabase/client";
+import { absoluteUrl } from "@/lib/site";
 import { BrandLogo } from "@/components/brand-logo";
 import { ErrorState } from "@/components/ui/state-blocks";
 import type { Branch } from "@/lib/types";
@@ -45,7 +46,7 @@ export function RegisterForm({ branches }: { branches: Branch[] }) {
     setLoading(true);
     const { error: oauthErr } = await supabase.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: `${window.location.origin}/auth/callback` },
+      options: { redirectTo: absoluteUrl("/auth/callback") },
     });
     if (oauthErr) {
       setError("Could not start Google signup. Please try again.");

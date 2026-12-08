@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "seed:demo": "node --experimental-strip-types scripts/seed-demo-users.ts",
-    "remove:demo": "node --experimental-strip-types scripts/remove-demo-users.ts"
+    "remove:demo": "node --experimental-strip-types scripts/remove-demo-users.ts",
+    "check:domains": "! grep -rnE 'mingle-one\\.vercel\\.app|clarity-old\\.vercel\\.app' src/app src/components"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",

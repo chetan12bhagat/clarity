@@ -1,11 +1,20 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { shouldBypassMfaForDemo } from "./lib/auth/security";
+import { getOldHostRedirect } from "./lib/site";
 import { getSupabaseConfig, isSupabaseConfigured } from "./lib/supabase/config";
 
 const ADMIN_IDLE_MS = 8 * 60 * 60 * 1000; // 8 hours
 
 export async function proxy(request: NextRequest) {
+  const redirectTarget = getOldHostRedirect(
+    request.url,
+    request.headers.get("host")
+  );
+  if (redirectTarget) {
+    return NextResponse.redirect(redirectTarget, { status: 308 });
+  }
+
   let response = NextResponse.next({ request });
 
   if (!isSupabaseConfigured()) {

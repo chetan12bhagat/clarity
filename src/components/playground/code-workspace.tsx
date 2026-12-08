@@ -28,6 +28,7 @@ import {
   runPythonInBrowser,
 } from "@/lib/playground/browser-runners";
 import { createBrowserSupabase } from "@/lib/supabase/client";
+import { absoluteUrl } from "@/lib/site";
 import type { CodeSnippet, RunResult } from "@/lib/types";
 
 const MonacoEditor = dynamic(() => import("@monaco-editor/react"), {
@@ -350,7 +351,7 @@ export function CodeWorkspace({
     if (supabase && !id.startsWith("snip-")) {
       await supabase.from("code_snippets").update({ is_public: true }).eq("id", id);
     }
-    const url = `${window.location.origin}/playground?snippet=${encodeURIComponent(id)}`;
+    const url = absoluteUrl(`/playground?snippet=${encodeURIComponent(id)}`);
     setShareUrl(url);
     try {
       await navigator.clipboard.writeText(url);
