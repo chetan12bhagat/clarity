@@ -3,6 +3,7 @@ import {
   checkLoginRateLimit,
   clearLoginFailures,
   recordFailedLogin,
+  shouldBypassMfaForDemo,
   writeAuditLog,
 } from "@/lib/auth/security";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
@@ -87,7 +88,7 @@ export async function POST(request: NextRequest) {
     const role = profile?.role ?? "student";
 
     // Enforce Admin tab access on server
-    if (tab === "admin" && role !== "admin") {
+    if (tab === "admin" && role !== "admin" && role !== "faculty_admin") {
       await supabase.auth.signOut();
       await writeAuditLog({
         userId: data.user.id,
@@ -120,7 +121,14 @@ export async function POST(request: NextRequest) {
       metadata: { role, tab },
     });
 
-    if (role === "admin" && tab === "admin") {
+    if ((role === "admin" || role === "faculty_admin") && tab === "admin") {
+      if (shouldBypassMfaForDemo(email)) {
+        return NextResponse.json({
+          role,
+          requiresMfa: false,
+          redirectTo: "/admin",
+        });
+      }
       const { data: factors } = await supabase.auth.mfa.listFactors();
       const verifiedTotp = (factors?.totp ?? []).some((f) => f.status === "verified");
       return NextResponse.json({

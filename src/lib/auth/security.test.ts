@@ -6,6 +6,7 @@ import {
   recordFailedLogin,
   resetRateLimiterForTests,
   sanitizeRegistrationRole,
+  shouldBypassMfaForDemo,
 } from "./security.ts";
 
 test("student cannot open /admin or pass admin access check", () => {
@@ -48,4 +49,14 @@ test("admin without MFA enrolled is forced to enroll before reaching /admin", ()
 
   const ok = checkAdminAccess({ role: "admin", isActive: true, mfaEnrolled: true });
   assert.equal(ok.allowed, true);
+});
+
+test("DEMO_MODE=false disables MFA bypass for demo accounts", () => {
+  const prevDemo = process.env.DEMO_MODE;
+  process.env.DEMO_MODE = "false";
+  assert.equal(shouldBypassMfaForDemo("admin.demo@example.com"), false);
+  process.env.DEMO_MODE = "true";
+  assert.equal(shouldBypassMfaForDemo("admin.demo@example.com"), true);
+  assert.equal(shouldBypassMfaForDemo("real.admin@college.edu"), false);
+  process.env.DEMO_MODE = prevDemo;
 });

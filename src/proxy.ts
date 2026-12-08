@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { shouldBypassMfaForDemo } from "./lib/auth/security";
 import { getSupabaseConfig, isSupabaseConfigured } from "./lib/supabase/config";
 
 const ADMIN_IDLE_MS = 8 * 60 * 60 * 1000; // 8 hours
@@ -45,8 +46,15 @@ export async function proxy(request: NextRequest) {
       .eq("id", user.id)
       .maybeSingle();
 
-    if (profile?.role !== "admin" || profile?.is_active === false) {
+    if (
+      (profile?.role !== "admin" && profile?.role !== "faculty_admin") ||
+      profile?.is_active === false
+    ) {
       return NextResponse.redirect(new URL("/home?notice=no-access", request.url));
+    }
+
+    if (profile.role === "faculty_admin" && pathname.startsWith("/admin/users")) {
+      return NextResponse.redirect(new URL("/admin?notice=no-access", request.url));
     }
 
     if (profile.last_active_at) {
@@ -62,7 +70,7 @@ export async function proxy(request: NextRequest) {
       .update({ last_active_at: new Date().toISOString() })
       .eq("id", user.id);
 
-    if (pathname !== "/admin/mfa") {
+    if (pathname !== "/admin/mfa" && !shouldBypassMfaForDemo(user.email)) {
       const { data: factors } = await supabase.auth.mfa.listFactors();
       const hasVerifiedTotp = (factors?.totp ?? []).some((f) => f.status === "verified");
       if (!hasVerifiedTotp) {

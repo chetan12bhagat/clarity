@@ -18,6 +18,13 @@ In [`src/lib/config/brand.ts`](./src/lib/config/brand.ts), set `OFFICIAL_APP: tr
 ### Adding a Faculty or Programme
 Admins can manage faculties and programmes from `/admin/faculties` (or by inserting into `faculties`, `institutes`, `programmes`, and `terms` in Supabase).
 
+## Demo Accounts (Local Testing Only)
+
+To test Student, Medical Student, Faculty Admin, and Super Admin logins without real email or Google sign-in:
+1. Set `DEMO_MODE=true` and `DEMO_ALLOWED_SUPABASE_URL=<your-dev-supabase-url>` in `.env.local`.
+2. Run `npm run seed:demo` to create the 4 pre-confirmed demo accounts (`student.demo@example.com` / `Student@Demo2026`, `medstudent.demo@example.com` / `MedStudent@Demo2026`, `faculty.demo@example.com` / `Faculty@Demo2026`, `admin.demo@example.com` / `Admin@Demo2026`) and sample bookmarks/progress.
+3. **Delete the demo users before launch** by running `npm run remove:demo` and removing `DEMO_MODE=true`.
+
 ## Features
 
 - **Public Landing & Directory (`/`, `/browse`)**: Calm editorial layout with dark mode, low-data mode toggle, sample subject preview, and branch/semester filtering.

@@ -12,7 +12,14 @@ import { ErrorState } from "@/components/ui/state-blocks";
 type LoginTab = "student" | "admin";
 const TAB_STORAGE_KEY = "clarity-login-tab";
 
-export function LoginForm() {
+export interface DemoAccountOption {
+  label: string;
+  tab: "student" | "admin";
+  email: string;
+  password: string;
+}
+
+export function LoginForm({ demoAccounts }: { demoAccounts?: DemoAccountOption[] }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const roleParam = searchParams.get("role");
@@ -371,6 +378,30 @@ export function LoginForm() {
           Admin accounts are created by an existing admin. If you need access, contact your
           department administrator.
         </p>
+      )}
+
+      {demoAccounts && demoAccounts.length > 0 && (
+        <div className="mt-6 rounded-2xl border border-border bg-surface-tinted p-4">
+          <p className="text-xs font-semibold uppercase tracking-wider text-accent">
+            Demo accounts
+          </p>
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            {demoAccounts.map((acc) => (
+              <button
+                key={acc.email}
+                type="button"
+                onClick={() => {
+                  selectTab(acc.tab);
+                  setEmail(acc.email);
+                  setPassword(acc.password);
+                }}
+                className="rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-text hover:border-border-strong"
+              >
+                {acc.label}
+              </button>
+            ))}
+          </div>
+        </div>
       )}
     </div>
   );

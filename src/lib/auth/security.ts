@@ -50,19 +50,27 @@ export function resetRateLimiterForTests(): void {
   failureBuckets.clear();
 }
 
+export function shouldBypassMfaForDemo(email: string | null | undefined): boolean {
+  if (process.env.DEMO_MODE !== "true") return false;
+  if (process.env.NODE_ENV === "production") return false;
+  if (!email) return false;
+  return email.toLowerCase().endsWith(".demo@example.com");
+}
+
 export function checkAdminAccess(params: {
   role: UserRole | null | undefined;
   isActive?: boolean;
   mfaEnrolled: boolean;
+  email?: string | null;
 }): { allowed: boolean; redirectTo?: string; reason?: string } {
-  if (params.role !== "admin" || params.isActive === false) {
+  if ((params.role !== "admin" && params.role !== "faculty_admin") || params.isActive === false) {
     return {
       allowed: false,
       redirectTo: "/home?notice=no-access",
       reason: "Admin role required.",
     };
   }
-  if (!params.mfaEnrolled) {
+  if (!params.mfaEnrolled && !shouldBypassMfaForDemo(params.email)) {
     return {
       allowed: false,
       redirectTo: "/admin/mfa",

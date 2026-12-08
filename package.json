@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed:demo": "node --experimental-strip-types scripts/seed-demo-users.ts",
+    "remove:demo": "node --experimental-strip-types scripts/remove-demo-users.ts"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",
