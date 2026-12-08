@@ -1,0 +1,62 @@
+# Clarity — Engineering Study Archive
+
+**Tagline:** *Less hunting. More clarity.*
+
+Clarity is a calm, mobile-first study web app for engineering college students built with Next.js (App Router), TypeScript, Tailwind CSS, and Supabase. It organizes previous year question papers, versioned unit-by-unit syllabi, and lab practicals/viva banks by branch, semester, and subject, with offline PDF caching via a PWA service worker.
+
+## Features
+
+- **Public Landing & Directory (`/`, `/browse`)**: Calm editorial layout with dark mode, low-data mode toggle, sample subject preview, and branch/semester filtering.
+- **Auth & Saved Preferences (`/login`, `/onboarding`)**: Google OAuth and college email sign-in via Supabase Auth, remembering branch, year, semester, and exam date.
+- **Home Dashboard (`/home`)**: Opens on the student's saved branch & semester with subject cards, exam countdown, and recently viewed items.
+- **Subject Workspace (`/subjects/[slug]`)**:
+  - **Papers tab**: Filter by year, exam type (`mid-sem`, `end-sem`, `re-exam`), and marks; **Most repeated topics** summary; in-app PDF viewer; download + offline caching; bookmarking; wrong-file reporting dialog.
+  - **Syllabus tab**: Pattern selector (`2024 Pattern` / `2019 Pattern`), credits, marking scheme, reference books, and per-user unit completion progress bar.
+  - **Practicals tab**: Experiment aims, theory, procedures, sample code, viva question bank, and downloadable lab manual template.
+- **Global Search (`/search`)**: Search across subjects, papers (e.g., `Thermodynamics 2022 end-sem`), and syllabus topics.
+- **Bookmarks, Notes & Offline Library (`/saved`)**: Saved papers/topics, personal revision notes, and cached offline PDFs.
+- **Contributor Upload & Admin Panel (`/upload`, `/admin`)**: Contributors submit PDFs to `uploads_queue`; admins manage branches/subjects/syllabus versions, approve/reject uploads, resolve reports, and view most-downloaded subject stats.
+
+## Local Setup
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+2. Create `.env.local` from `.env.example` and fill in your Supabase credentials:
+   ```bash
+   cp .env.example .env.local
+   ```
+
+   Required environment variables:
+   - `NEXT_PUBLIC_SUPABASE_URL`: Your Supabase project URL (`https://<ref>.supabase.co`)
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: Your Supabase anon/public key
+   - `NEXT_PUBLIC_SITE_URL`: App origin (e.g. `http://localhost:3000` locally or your Vercel URL in production)
+
+   > **Preview fallback:** If Supabase environment variables are omitted locally, Clarity still runs in local preview mode with seeded data (Computer Sem 4 Operating Systems, DBMS, Computer Networks + Mechanical Thermodynamics) and `localStorage` persistence for bookmarks, notes, unit progress, and demo uploads.
+
+3. Provision the Supabase database and seed data:
+   - Open your Supabase project's **SQL Editor**.
+   - Run [`supabase/schema.sql`](./supabase/schema.sql) to create all tables, indexes, full-text search indexes, Row Level Security (RLS) policies, triggers, and the `study-pdfs` Storage bucket.
+   - Run [`supabase/seed.sql`](./supabase/seed.sql) to seed 1 college, 6 branches (`Computer`, `IT`, `Mechanical`, `Civil`, `Electrical`, `E&TC`), Computer Semester 4 subjects, syllabus versions, units, topics, practicals, viva questions, and sample papers.
+
+4. Configure Supabase Auth providers:
+   - Enable **Email** provider in Supabase Authentication.
+   - Enable **Google** provider and add `<your-site-url>/auth/callback` to **Redirect URLs**.
+   - To promote a user to contributor or admin in Supabase:
+     ```sql
+     update public.profiles set role = 'admin' where email = 'you@college.edu';
+     ```
+
+5. Run the development server:
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000).
+
+## Deploy to Vercel
+
+1. Push the repository to GitHub/GitLab/Bitbucket and import it in Vercel.
+2. Add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `NEXT_PUBLIC_SITE_URL` in **Project Settings -> Environment Variables**.
+3. Deploy—Next.js App Router, service worker headers, and Supabase SSR auth work out of the box.
