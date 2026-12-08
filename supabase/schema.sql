@@ -37,6 +37,9 @@ create table if not exists public.profiles (
   exam_date date,
   exam_label text,
   low_data_mode boolean not null default false,
+  is_active boolean not null default true,
+  last_sign_in_at timestamptz,
+  last_active_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -255,6 +258,16 @@ create table if not exists public.reports (
   created_at timestamptz not null default now()
 );
 
+create table if not exists public.audit_logs (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references public.profiles(id) on delete set null,
+  action text not null check (action in ('login_success', 'login_failed', 'role_changed', 'admin_created')),
+  ip text,
+  user_agent text,
+  metadata jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now()
+);
+
 -- -----------------------------------------------------------------------------
 -- 6. In-Browser Code Playground (Snippets & Run Logs)
 -- -----------------------------------------------------------------------------
@@ -423,6 +436,7 @@ alter table public.progress enable row level security;
 alter table public.recently_viewed enable row level security;
 alter table public.uploads_queue enable row level security;
 alter table public.reports enable row level security;
+alter table public.audit_logs enable row level security;
 
 -- Public / student read access on curriculum & approved content
 create policy "Public read colleges" on public.colleges for select using (true);
@@ -521,6 +535,9 @@ create policy "Read own or admin reports" on public.reports
   for select using (reporter_id = auth.uid() or public.current_user_role() = 'admin');
 create policy "Admin manage reports" on public.reports
   for update using (public.current_user_role() = 'admin');
+
+create policy "Admin read audit_logs" on public.audit_logs
+  for select using (public.current_user_role() = 'admin');
 
 -- -----------------------------------------------------------------------------
 -- 9. Supabase Storage Bucket for PDFs

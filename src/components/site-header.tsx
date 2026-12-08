@@ -2,8 +2,9 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Menu, WifiOff, X, Zap } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { LogOut, Menu, WifiOff, X, Zap } from "lucide-react";
+import { createBrowserSupabase } from "@/lib/supabase/client";
 import { usePreferences } from "./preferences-provider";
 
 interface SiteHeaderProps {
@@ -14,8 +15,18 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ variant = "app", userRole, userEmail }: SiteHeaderProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const { lowData, toggleLowData, isOnline } = usePreferences();
+
+  async function handleSignOut() {
+    const supabase = createBrowserSupabase();
+    if (supabase) {
+      await supabase.auth.signOut();
+    }
+    router.push("/");
+    router.refresh();
+  }
 
   const isLanding = variant === "landing" || pathname === "/";
 
@@ -115,12 +126,22 @@ export function SiteHeader({ variant = "app", userRole, userEmail }: SiteHeaderP
           ) : (
             <div className="hidden items-center gap-2 sm:flex">
               {userEmail ? (
-                <Link
-                  href="/onboarding"
-                  className="rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-medium text-text-muted transition-colors hover:border-border-strong hover:text-text"
-                >
-                  {userRole ? `${userRole} · ` : ""}Preferences
-                </Link>
+                <>
+                  <Link
+                    href="/onboarding"
+                    className="rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-medium text-text-muted transition-colors hover:border-border-strong hover:text-text"
+                  >
+                    {userRole ? `${userRole} · ` : ""}Preferences
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={handleSignOut}
+                    className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-tinted px-3 py-1.5 text-xs font-medium text-text hover:border-border-strong"
+                  >
+                    <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                    Sign out
+                  </button>
+                </>
               ) : (
                 <Link
                   href="/login"

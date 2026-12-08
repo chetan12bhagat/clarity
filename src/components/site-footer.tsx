@@ -87,6 +87,11 @@ export function SiteFooter() {
                     Terms
                   </Link>
                 </li>
+                <li>
+                  <Link href="/login?role=admin" className="text-[#9E948C] hover:text-[#FAF7F2]">
+                    Admin sign in
+                  </Link>
+                </li>
               </ul>
             </div>
           </nav>

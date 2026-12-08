@@ -32,6 +32,8 @@ Clarity is a calm, mobile-first study web app for engineering college students b
    Required environment variables:
    - `NEXT_PUBLIC_SUPABASE_URL`: Your Supabase project URL (`https://<ref>.supabase.co`)
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: Your Supabase anon/public key
+   - `SUPABASE_SERVICE_ROLE_KEY`: Server-only Supabase service role key (used for admin user invites, audit logs, and seeding the first admin; never expose to the browser)
+   - `ADMIN_SEED_EMAIL`: Email address of the first administrator for `scripts/seed-admin.mjs`
    - `NEXT_PUBLIC_SITE_URL`: App origin (e.g. `http://localhost:3000` locally or your Vercel URL in production)
    - `JUDGE0_URL`: Judge0 CE API base URL (e.g. `https://judge0-ce.p.rapidapi.com` or your self-hosted Judge0 URL) for C, C++, Java, and server-side Python/JS execution
    - `JUDGE0_API_KEY`: Your RapidAPI key or Judge0 `X-Auth-Token` (kept server-side only in `/api/run`, rate-limited to 20 runs/minute/user)

@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { AdminSidebar } from "@/components/admin/admin-sidebar";
 import { AdminWorkspace } from "@/components/admin/admin-workspace";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -91,13 +92,18 @@ async function AdminContent() {
   }
 
   return (
-    <AdminWorkspace
-      branches={branches}
-      subjects={subjects}
-      initialUploads={uploads}
-      initialReports={reports}
-      profile={profile}
-    />
+    <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+      <AdminSidebar />
+      <div className="min-w-0 flex-1">
+        <AdminWorkspace
+          branches={branches}
+          subjects={subjects}
+          initialUploads={uploads}
+          initialReports={reports}
+          profile={profile}
+        />
+      </div>
+    </div>
   );
 }
 
