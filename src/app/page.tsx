@@ -167,9 +167,9 @@ export default function LandingPage() {
               </ul>
             </div>
 
-            {/* Right: Editorial Study Photo + Elevated Sample Subject Card */}
+            {/* Right: Editorial Study Photo + Overlapping Sample Subject Card */}
             <div className="lg:col-span-6">
-              <div className="relative space-y-4">
+              <div className="relative">
                 <div className="overflow-hidden rounded-3xl border border-border bg-surface shadow-clarity">
                   <Image
                     src="/images/hero-study.jpg"
@@ -177,10 +177,10 @@ export default function LandingPage() {
                     width={960}
                     height={640}
                     priority
-                    className="h-56 w-full object-cover sm:h-64"
+                    className="h-60 w-full object-cover sm:h-72"
                   />
                 </div>
-                <article className="rounded-3xl border border-border bg-surface p-6 shadow-clarity sm:p-7">
+                <article className="relative z-10 mx-2 -mt-10 rounded-3xl border border-border bg-surface p-6 shadow-clarity sm:mx-5 sm:p-7">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-text-muted">
@@ -241,14 +241,25 @@ export default function LandingPage() {
           className="border-t border-border bg-surface-tinted/70 py-16 sm:py-20"
         >
           <div className="mx-auto max-w-[var(--container-max)] px-4 sm:px-6">
-            <div className="max-w-xl">
-              <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-                The intentional flow
-              </p>
-              <h2 className="mt-2 font-heading text-3xl font-semibold text-text sm:text-4xl">
-                Less searching through group chats.{" "}
-                <span className="italic text-accent">More steady revision.</span>
-              </h2>
+            <div className="grid items-end gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+                  The intentional flow
+                </p>
+                <h2 className="mt-2 font-heading text-3xl font-semibold text-text sm:text-4xl">
+                  Less searching through group chats.{" "}
+                  <span className="italic text-accent">More steady revision.</span>
+                </h2>
+              </div>
+              <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-clarity-sm lg:col-span-5">
+                <Image
+                  src="/images/exam-prep.jpg"
+                  alt="Printed engineering question papers clipped beside a highlighted syllabus checklist and brass pen"
+                  width={800}
+                  height={480}
+                  className="h-44 w-full object-cover"
+                />
+              </div>
             </div>
 
             <ol className="mt-10 grid gap-6 md:grid-cols-3">
