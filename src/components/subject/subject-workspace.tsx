@@ -19,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { usePreferences } from "@/components/preferences-provider";
+import { CodeWorkspace } from "@/components/playground/code-workspace";
 import { EmptyState, ErrorState } from "@/components/ui/state-blocks";
 import type { SubjectDetailPayload } from "@/lib/data/study-repository";
 import { createBrowserSupabase } from "@/lib/supabase/client";
@@ -872,13 +873,30 @@ export function SubjectWorkspace({
                   </dl>
 
                   {prac.sample_code && (
-                    <div className="mt-4">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">
-                        Sample code
-                      </p>
-                      <pre className="mt-1.5 overflow-x-auto rounded-[var(--radius-md)] border border-border bg-surface-tinted p-4 font-mono text-xs text-text">
-                        <code>{prac.sample_code}</code>
-                      </pre>
+                    <div className="mt-5 space-y-3 border-t border-border pt-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="text-xs font-semibold uppercase tracking-wide text-accent">
+                          Try it — Interactive Code Runner
+                        </p>
+                        <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-text">
+                          <input
+                            type="checkbox"
+                            checked={studyState.completedUnitIds.includes(prac.id)}
+                            onChange={() => toggleUnitProgress(prac.id)}
+                            className="h-4 w-4 rounded border-border-strong"
+                          />
+                          Mark practical as done
+                        </label>
+                      </div>
+                      <CodeWorkspace
+                        compact
+                        practicalId={prac.id}
+                        initialTitle={prac.title}
+                        initialLanguage={prac.sample_language ?? "c"}
+                        initialCode={prac.sample_code}
+                        initialStdin={prac.sample_stdin ?? ""}
+                        expectedOutput={prac.expected_output}
+                      />
                     </div>
                   )}
 

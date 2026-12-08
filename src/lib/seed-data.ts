@@ -644,7 +644,10 @@ export const SEED_PRACTICALS: Practical[] = [
     procedure:
       "1. Read number of processes n, arrival time AT[i], and burst time BT[i].\n2. Maintain a FIFO ready queue for Round Robin with quantum q.\n3. Track remaining burst time and completion time CT[i].\n4. Compute Turnaround Time TAT = CT - AT and Waiting Time WT = TAT - BT.",
     sample_code:
-      '#include <stdio.h>\nint main() {\n  int n = 3, bt[] = {10, 5, 8}, wt[3] = {0};\n  for (int i = 1; i < n; i++) wt[i] = wt[i-1] + bt[i-1];\n  for (int i = 0; i < n; i++) printf("P%d WT=%d\\n", i+1, wt[i]);\n  return 0;\n}',
+      '#include <stdio.h>\nint main(void) {\n    int n;\n    if (scanf("%d", &n) != 1) return 0;\n    int bt[20], wt = 0, total_wt = 0;\n    for (int i = 0; i < n; i++) scanf("%d", &bt[i]);\n    for (int i = 0; i < n; i++) {\n        printf("P%d WT=%d\\n", i + 1, wt);\n        total_wt += wt;\n        wt += bt[i];\n    }\n    printf("Avg WT=%.2f\\n", (double)total_wt / n);\n    return 0;\n}',
+    sample_language: "c",
+    sample_stdin: "3\n10 5 8",
+    expected_output: "P1 WT=0\nP2 WT=10\nP3 WT=15\nAvg WT=8.33",
     diagram_note: "Gantt Chart: | P1 (0..10) | P2 (10..15) | P3 (15..23) |",
     lab_manual_url: "/api/sample-pdf/os-lab-manual-template",
     source_credit: "Department of Computer Engineering Lab Manual",
@@ -660,7 +663,10 @@ export const SEED_PRACTICALS: Practical[] = [
     procedure:
       "1. Input Allocation matrix, Max matrix, and Available vector.\n2. Compute Need[i][j] = Max[i][j] - Allocation[i][j].\n3. Repeatedly find an unfinished process whose Need <= Work.\n4. Mark finished and release its Allocation back to Work.",
     sample_code:
-      "bool isSafe(int need[][3], int alloc[][3], int avail[3], int n) {\n  // Check if Need[i] <= Work for each unfinished process\n  return true;\n}",
+      '#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n = 3, m = 3;\n    vector<vector<int>> alloc = {{0,1,0},{2,0,0},{3,0,2}};\n    vector<vector<int>> maxm = {{7,5,3},{3,2,2},{9,0,2}};\n    vector<int> avail = {3,3,2};\n    vector<bool> done(n, false);\n    vector<int> seq;\n    for (int k = 0; k < n; k++) {\n        for (int i = 0; i < n; i++) {\n            if (done[i]) continue;\n            bool ok = true;\n            for (int j = 0; j < m; j++)\n                if (maxm[i][j] - alloc[i][j] > avail[j]) ok = false;\n            if (ok) {\n                for (int j = 0; j < m; j++) avail[j] += alloc[i][j];\n                done[i] = true;\n                seq.push_back(i);\n            }\n        }\n    }\n    cout << (seq.size() == (size_t)n ? "Safe" : "Unsafe") << endl;\n    return 0;\n}',
+    sample_language: "cpp",
+    sample_stdin: "",
+    expected_output: "Safe",
     diagram_note: "State Transition: Available -> Work + Allocation[Pi] -> Safe Sequence <P1, P3, P0, P2>",
     lab_manual_url: "/api/sample-pdf/os-lab-manual-template",
     source_credit: "Department of Computer Engineering Lab Manual",
@@ -676,7 +682,10 @@ export const SEED_PRACTICALS: Practical[] = [
     procedure:
       "1. Create normalized tables: students, courses, enrollments.\n2. Enforce primary and foreign key constraints.\n3. Execute JOIN + GROUP BY queries for semester credit totals.",
     sample_code:
-      "SELECT s.name, SUM(c.credits) AS total_credits\nFROM students s\nJOIN enrollments e ON e.student_id = s.id\nJOIN courses c ON c.id = e.course_id\nGROUP BY s.id, s.name;",
+      'students = [{"id": 1, "name": "Aarav"}, {"id": 2, "name": "Diya"}]\ncourses = {"CS401": 4, "CS402": 4, "CS403": 4}\nenrollments = [(1, "CS401"), (1, "CS402"), (2, "CS401")]\nfor s in students:\n    total = sum(courses[c] for sid, c in enrollments if sid == s["id"])\n    print(f"{s[\'name\']}: {total} credits")',
+    sample_language: "python",
+    sample_stdin: "",
+    expected_output: "Aarav: 8 credits\nDiya: 4 credits",
     diagram_note: "ER Diagram: [Student] 1 --- N [Enrollment] N --- 1 [Course]",
     lab_manual_url: "/api/sample-pdf/dbms-lab-manual-template",
     source_credit: "Department of Computer Engineering Lab Manual",
@@ -692,7 +701,10 @@ export const SEED_PRACTICALS: Practical[] = [
     procedure:
       "1. Bind a TCP listening socket on port 8080.\n2. Accept client connection and echo received payload.\n3. Capture packets to verify sequence and acknowledgment numbers.",
     sample_code:
-      'import socket\ns = socket.socket()\ns.bind(("127.0.0.1", 8080))\ns.listen(1)\nconn, _ = s.accept()\nconn.sendall(conn.recv(1024))',
+      'const cidr = 26;\nconst hostBits = 32 - cidr;\nconst usableHosts = Math.pow(2, hostBits) - 2;\nconsole.log(`/${cidr} -> ${usableHosts} usable hosts`);',
+    sample_language: "javascript",
+    sample_stdin: "",
+    expected_output: "/26 -> 62 usable hosts",
     diagram_note: "TCP Handshake: Client --SYN--> Server --SYN,ACK--> Client --ACK--> Server",
     lab_manual_url: "/api/sample-pdf/cn-lab-manual-template",
     source_credit: "Department of Computer Engineering Lab Manual",

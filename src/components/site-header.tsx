@@ -30,6 +30,7 @@ export function SiteHeader({ variant = "app", userRole, userEmail }: SiteHeaderP
     { href: "/home", label: "Home" },
     { href: "/browse", label: "Browse" },
     { href: "/search", label: "Search" },
+    { href: "/playground", label: "Code" },
     { href: "/saved", label: "Bookmarks" },
     { href: "/upload", label: "Upload" },
     { href: "/admin", label: "Admin" },

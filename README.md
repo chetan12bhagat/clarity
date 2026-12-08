@@ -33,6 +33,8 @@ Clarity is a calm, mobile-first study web app for engineering college students b
    - `NEXT_PUBLIC_SUPABASE_URL`: Your Supabase project URL (`https://<ref>.supabase.co`)
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: Your Supabase anon/public key
    - `NEXT_PUBLIC_SITE_URL`: App origin (e.g. `http://localhost:3000` locally or your Vercel URL in production)
+   - `JUDGE0_URL`: Judge0 CE API base URL (e.g. `https://judge0-ce.p.rapidapi.com` or your self-hosted Judge0 URL) for C, C++, Java, and server-side Python/JS execution
+   - `JUDGE0_API_KEY`: Your RapidAPI key or Judge0 `X-Auth-Token` (kept server-side only in `/api/run`, rate-limited to 20 runs/minute/user)
 
    > **Preview fallback:** If Supabase environment variables are omitted locally, Clarity still runs in local preview mode with seeded data (Computer Sem 4 Operating Systems, DBMS, Computer Networks + Mechanical Thermodynamics) and `localStorage` persistence for bookmarks, notes, unit progress, and demo uploads.
 

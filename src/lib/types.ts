@@ -156,10 +156,35 @@ export interface Practical {
   theory: string;
   procedure: string;
   sample_code: string | null;
+  sample_language?: "c" | "cpp" | "java" | "python" | "javascript";
+  sample_stdin?: string;
+  expected_output?: string;
   diagram_note: string | null;
   lab_manual_url: string | null;
   source_credit: string | null;
   viva_questions?: VivaQuestion[];
+}
+
+export interface CodeSnippet {
+  id: string;
+  user_id: string;
+  title: string;
+  language: "c" | "cpp" | "java" | "python" | "javascript";
+  source_code: string;
+  stdin: string;
+  practical_id: string | null;
+  is_public: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface RunResult {
+  stdout: string;
+  stderr: string;
+  compile_output: string;
+  status: string;
+  time: string | null;
+  memory: number | null;
 }
 
 export interface Bookmark {

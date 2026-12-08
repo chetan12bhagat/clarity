@@ -153,6 +153,9 @@ create table if not exists public.practicals (
   theory text not null,
   procedure text not null,
   sample_code text,
+  sample_language text default 'c' check (sample_language in ('c', 'cpp', 'java', 'python', 'javascript')),
+  sample_stdin text default '',
+  expected_output text default '',
   diagram_note text,
   lab_manual_url text,
   source_credit text,
@@ -253,7 +256,49 @@ create table if not exists public.reports (
 );
 
 -- -----------------------------------------------------------------------------
--- 6. Indexes for Fast Browsing & Search
+-- 6. In-Browser Code Playground (Snippets & Run Logs)
+-- -----------------------------------------------------------------------------
+
+create table if not exists public.code_snippets (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  title text not null,
+  language text not null check (language in ('c', 'cpp', 'java', 'python', 'javascript')),
+  source_code text not null,
+  stdin text not null default '',
+  practical_id uuid references public.practicals(id) on delete set null,
+  is_public boolean not null default false,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.snippet_runs (
+  id uuid primary key default gen_random_uuid(),
+  snippet_id uuid not null references public.code_snippets(id) on delete cascade,
+  status text not null,
+  time_ms int,
+  created_at timestamptz not null default now()
+);
+
+alter table public.code_snippets enable row level security;
+alter table public.snippet_runs enable row level security;
+
+create policy "Read own or public code_snippets" on public.code_snippets
+  for select using (user_id = auth.uid() or is_public = true or public.current_user_role() = 'admin');
+create policy "Manage own code_snippets" on public.code_snippets
+  for all using (user_id = auth.uid() or public.current_user_role() = 'admin')
+  with check (user_id = auth.uid());
+
+create policy "Own snippet_runs" on public.snippet_runs
+  for all using (
+    exists (
+      select 1 from public.code_snippets s
+      where s.id = snippet_id and (s.user_id = auth.uid() or public.current_user_role() = 'admin')
+    )
+  );
+
+-- -----------------------------------------------------------------------------
+-- 6b. Indexes for Fast Browsing & Search
 -- -----------------------------------------------------------------------------
 
 create index if not exists idx_subjects_branch_sem on public.subjects(branch_id, semester);
