@@ -524,6 +524,14 @@ export function SubjectWorkspace({
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
+                        <Link
+                          href={`/papers/${paper.id}`}
+                          className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-xs font-medium text-accent-text hover:bg-accent-hover"
+                        >
+                          <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                          Full paper
+                        </Link>
+
                         <button
                           type="button"
                           onClick={() => {
@@ -534,10 +542,10 @@ export function SubjectWorkspace({
                               href: `/subjects/${data.subject.slug}?tab=papers`,
                             });
                           }}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-xs font-medium text-accent-text hover:bg-accent-hover"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-tinted px-3.5 py-2 text-xs font-medium text-text hover:border-border-strong"
                         >
                           <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                          {previewPaper?.id === paper.id ? "Close viewer" : "View PDF"}
+                          {previewPaper?.id === paper.id ? "Close viewer" : "PDF"}
                         </button>
 
                         <a

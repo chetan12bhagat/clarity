@@ -2,6 +2,8 @@ export type UserRole = "student" | "contributor" | "admin";
 export type ExamType = "mid-sem" | "end-sem" | "re-exam";
 export type PaperStatus = "pending" | "approved" | "rejected";
 export type ReportStatus = "open" | "resolved" | "dismissed";
+export type BloomLevel = "Remember" | "Understand" | "Apply" | "Analyze";
+export type SubPart = "a" | "b" | "c";
 
 export interface College {
   id: string;
@@ -81,16 +83,50 @@ export interface Paper {
   subject_id: string;
   title: string;
   year: number;
+  month?: string | null;
+  pattern?: string | null;
   exam_type: ExamType;
   marks: number;
+  max_marks?: number;
+  duration_minutes?: number;
+  instructions?: string[];
+  is_model_paper?: boolean;
   file_url: string;
   file_size_bytes: number | null;
   source_credit: string | null;
+  source_url?: string | null;
   uploaded_by: string | null;
   status: PaperStatus;
   download_count: number;
   created_at: string;
   subject?: Subject;
+}
+
+export interface PaperQuestion {
+  id: string;
+  paper_id: string;
+  q_number: number; // 1..8
+  pair_group: number; // 1..4
+  sub_part: SubPart;
+  text: string;
+  marks: number;
+  unit_id: string;
+  topic_id: string | null;
+  co: string; // CO1..CO5
+  bloom_level: BloomLevel;
+  has_diagram: boolean;
+  model_answer: string | null;
+  unit_title?: string;
+  unit_number?: number;
+  topic_title?: string;
+}
+
+export interface FullPaperPayload {
+  paper: Paper;
+  subject: Subject;
+  branch: Branch;
+  university_name: string;
+  questions: PaperQuestion[];
 }
 
 export interface RepeatedTopicSummary {

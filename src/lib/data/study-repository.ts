@@ -1,5 +1,10 @@
 import {
+  DEFAULT_EXAM_INSTRUCTIONS,
+  SEED_OS_FULL_PAPER_QUESTIONS,
+} from "@/lib/full-paper/seed-paper";
+import {
   SEED_BRANCHES,
+  SEED_COLLEGE,
   SEED_PAPERS,
   SEED_PRACTICALS,
   SEED_REPEATED_TOPICS,
@@ -12,7 +17,9 @@ import {
 import { createServerSupabase } from "@/lib/supabase/server";
 import type {
   Branch,
+  FullPaperPayload,
   Paper,
+  PaperQuestion,
   Practical,
   Profile,
   RepeatedTopicSummary,
@@ -446,4 +453,71 @@ function searchSeedContent(terms: string[]): SearchResults {
   });
 
   return { subjects, papers, topics };
+}
+
+export async function getFullPaperById(paperId: string): Promise<FullPaperPayload | null> {
+  const supabase = await createServerSupabase();
+
+  if (!supabase) {
+    const paper = SEED_PAPERS.find((p) => p.id === paperId) ?? SEED_PAPERS[0];
+    if (!paper) return null;
+    const subject = SEED_SUBJECTS.find((s) => s.id === paper.subject_id) ?? SEED_SUBJECTS[0];
+    const branch = SEED_BRANCHES.find((b) => b.id === subject.branch_id) ?? SEED_BRANCHES[0];
+
+    return {
+      paper: {
+        ...paper,
+        month: paper.month ?? "May",
+        pattern: paper.pattern ?? "2024 Pattern",
+        max_marks: paper.max_marks ?? 70,
+        duration_minutes: paper.duration_minutes ?? 150,
+        instructions: paper.instructions ?? DEFAULT_EXAM_INSTRUCTIONS,
+      },
+      subject,
+      branch,
+      university_name: SEED_COLLEGE.name,
+      questions:
+        paper.id === "77777777-0001-4000-8000-000000000001"
+          ? SEED_OS_FULL_PAPER_QUESTIONS
+          : SEED_OS_FULL_PAPER_QUESTIONS.map((q) => ({ ...q, paper_id: paper.id })),
+    };
+  }
+
+  const { data: paperData } = await supabase
+    .from("papers")
+    .select("*, subject:subjects(*, branch:branches(*))")
+    .eq("id", paperId)
+    .maybeSingle();
+
+  if (!paperData) return null;
+
+  const { data: qData } = await supabase
+    .from("paper_questions")
+    .select("*, unit:units(unit_number, title), topic:topics(title)")
+    .eq("paper_id", paperId)
+    .order("q_number")
+    .order("sub_part");
+
+  const subject = paperData.subject as Subject & { branch?: Branch };
+  const branch = subject?.branch ?? SEED_BRANCHES[0];
+
+  const questions: PaperQuestion[] = (qData ?? []).map((row) => ({
+    ...row,
+    unit_number: row.unit?.unit_number,
+    unit_title: row.unit?.title,
+    topic_title: row.topic?.title,
+  }));
+
+  return {
+    paper: {
+      ...(paperData as Paper),
+      max_marks: paperData.max_marks ?? 70,
+      duration_minutes: paperData.duration_minutes ?? 150,
+      instructions: paperData.instructions ?? DEFAULT_EXAM_INSTRUCTIONS,
+    },
+    subject,
+    branch,
+    university_name: SEED_COLLEGE.name,
+    questions: questions.length > 0 ? questions : SEED_OS_FULL_PAPER_QUESTIONS,
+  };
 }

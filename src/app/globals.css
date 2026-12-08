@@ -125,3 +125,36 @@ html[data-low-data="true"] *::after {
 .shadow-clarity-sm {
   box-shadow: var(--shadow-sm);
 }
+
+/* A4 Exam Paper Print Stylesheet */
+@page {
+  size: A4;
+  margin: 20mm;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  header,
+  footer,
+  .print-hide {
+    display: none !important;
+  }
+
+  .exam-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .exam-question-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

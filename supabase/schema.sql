@@ -96,15 +96,39 @@ create table if not exists public.papers (
   subject_id uuid not null references public.subjects(id) on delete cascade,
   title text not null,
   year int not null check (year between 2005 and 2100),
+  month text,
+  pattern text,
   exam_type text not null check (exam_type in ('mid-sem', 'end-sem', 're-exam')),
   marks int not null check (marks > 0),
+  max_marks int not null default 70 check (max_marks > 0),
+  duration_minutes int not null default 150 check (duration_minutes > 0),
+  instructions jsonb not null default '["Attempt Q1 or Q2, Q3 or Q4, Q5 or Q6, Q7 or Q8.","Neat diagrams must be drawn wherever necessary.","Figures to the right indicate full marks.","Assume suitable data, if necessary.","Use of scientific calculator is allowed."]'::jsonb,
+  is_model_paper boolean not null default false,
   file_url text not null,
   file_size_bytes bigint,
   source_credit text,
+  source_url text,
   uploaded_by uuid references public.profiles(id) on delete set null,
   status text not null default 'approved' check (status in ('pending', 'approved', 'rejected')),
   download_count int not null default 0,
   created_at timestamptz not null default now()
+);
+
+create table if not exists public.paper_questions (
+  id uuid primary key default gen_random_uuid(),
+  paper_id uuid not null references public.papers(id) on delete cascade,
+  q_number int not null check (q_number between 1 and 8),
+  pair_group int not null check (pair_group between 1 and 4),
+  sub_part text not null check (sub_part in ('a', 'b', 'c')),
+  text text not null,
+  marks int not null check (marks > 0),
+  unit_id uuid not null references public.units(id) on delete restrict,
+  topic_id uuid references public.topics(id) on delete set null,
+  co text not null default 'CO1',
+  bloom_level text not null default 'Understand' check (bloom_level in ('Remember', 'Understand', 'Apply', 'Analyze')),
+  has_diagram boolean not null default false,
+  model_answer text,
+  unique (paper_id, q_number, sub_part)
 );
 
 create table if not exists public.paper_unit_tags (
@@ -344,6 +368,7 @@ alter table public.syllabus_versions enable row level security;
 alter table public.units enable row level security;
 alter table public.topics enable row level security;
 alter table public.papers enable row level security;
+alter table public.paper_questions enable row level security;
 alter table public.paper_unit_tags enable row level security;
 alter table public.practicals enable row level security;
 alter table public.viva_questions enable row level security;
@@ -390,6 +415,19 @@ create policy "Read approved papers" on public.papers
     or public.current_user_role() = 'admin'
   );
 create policy "Admin manage papers" on public.papers
+  for all using (public.current_user_role() = 'admin');
+
+create policy "Read approved paper_questions" on public.paper_questions
+  for select using (
+    exists (
+      select 1 from public.papers p
+      where p.id = paper_id
+        and (p.status = 'approved' or p.uploaded_by = auth.uid() or public.current_user_role() = 'admin')
+    )
+  );
+create policy "Contributors insert paper_questions" on public.paper_questions
+  for insert with check (public.current_user_role() in ('contributor', 'admin'));
+create policy "Admin manage paper_questions" on public.paper_questions
   for all using (public.current_user_role() = 'admin');
 
 -- Profiles: own profile + admin read/manage all
