@@ -227,13 +227,6 @@ export function LoginForm() {
         </p>
       </div>
 
-      {!configured && (
-        <div className="mt-4 rounded-2xl border border-border bg-surface-tinted p-3.5 text-xs text-text-muted">
-          Preview mode active—you can sign in directly to explore{" "}
-          {tab === "admin" ? "/admin" : "/home"}.
-        </div>
-      )}
-
       <div className="mt-6 space-y-4">
         {tab === "student" && (
           <>
@@ -254,7 +247,7 @@ export function LoginForm() {
           </>
         )}
 
-        {error && (
+      {error && (
           <ErrorState
             title="Sign-in failed"
             description={error}
