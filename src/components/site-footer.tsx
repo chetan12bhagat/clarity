@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo";
+import { BRAND_CONFIG } from "@/lib/config/brand";
 
 export function SiteFooter() {
   return (
@@ -6,17 +8,24 @@ export function SiteFooter() {
       <div className="mx-auto max-w-[var(--container-max)] px-4 py-12 sm:px-6">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="space-y-3 md:col-span-5">
-            <Link
-              href="/"
-              className="font-heading text-2xl font-semibold tracking-tight text-[#FAF7F2]"
-            >
-              Clarity
-            </Link>
-            <p className="text-sm font-medium text-[#F3EFE8]">Less hunting. More clarity.</p>
-            <p className="max-w-sm text-xs leading-relaxed text-[#BDB5AE]">
-              Question papers and syllabi are credited to their official university exam cells,
-              boards of studies, and student contributors.
+            <div className="flex items-center gap-3">
+              <BrandLogo size="footer" />
+              <Link
+                href="/"
+                className="font-heading text-2xl font-semibold tracking-tight text-[#FAF7F2]"
+              >
+                Clarity
+              </Link>
+            </div>
+            <p className="text-xs font-medium text-[#F3EFE8]">
+              {BRAND_CONFIG.collegeName}
             </p>
+            <p className="text-xs text-[#BDB5AE]">{BRAND_CONFIG.address}</p>
+            {!BRAND_CONFIG.OFFICIAL_APP && (
+              <p className="max-w-sm text-[11px] leading-relaxed text-[#9E948C]">
+                {BRAND_CONFIG.disclaimer}
+              </p>
+            )}
           </div>
 
           <nav

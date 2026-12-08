@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { usePreferences } from "@/components/preferences-provider";
+import { AIHER_FACULTIES, AIHER_PROGRAMMES, AIHER_TERMS, isEngineeringProgramme } from "@/lib/aiher-data";
 import { createBrowserSupabase } from "@/lib/supabase/client";
 import type { Branch } from "@/lib/types";
 import { ErrorState } from "@/components/ui/state-blocks";
@@ -25,6 +26,16 @@ export function OnboardingForm({
   const router = useRouter();
   const { studyState, updateStudyState } = usePreferences();
 
+  const [facultyId, setFacultyId] = useState(studyState.facultyId ?? AIHER_FACULTIES[0].id);
+  const facultyProgrammes = AIHER_PROGRAMMES.filter((p) => p.faculty_id === facultyId);
+  const [programmeId, setProgrammeId] = useState(
+    studyState.programmeId ?? facultyProgrammes[0]?.id ?? "prog-btech"
+  );
+  const activeProgramme =
+    facultyProgrammes.find((p) => p.id === programmeId) ?? facultyProgrammes[0];
+  const programmeTerms = AIHER_TERMS.filter((t) => t.programme_id === activeProgramme?.id);
+  const [termId, setTermId] = useState(studyState.termId ?? programmeTerms[0]?.id ?? "");
+
   const [branchId, setBranchId] = useState(
     initialBranchId ?? studyState.branchId ?? branches[0]?.id ?? ""
   );
@@ -44,6 +55,9 @@ export function OnboardingForm({
 
     updateStudyState((prev) => ({
       ...prev,
+      facultyId,
+      programmeId: activeProgramme?.id ?? programmeId,
+      termId,
       branchId,
       year,
       semester,
@@ -104,9 +118,79 @@ export function OnboardingForm({
 
       <form onSubmit={handleSave} className="mt-6 space-y-5">
         <div>
-          <label htmlFor="branch-select" className="block text-sm font-medium text-text">
-            Engineering branch
+          <label htmlFor="faculty-select" className="block text-sm font-medium text-text">
+            AIHER Faculty
           </label>
+          <select
+            id="faculty-select"
+            value={facultyId}
+            onChange={(e) => {
+              const nextFac = e.target.value;
+              setFacultyId(nextFac);
+              const nextProgs = AIHER_PROGRAMMES.filter((p) => p.faculty_id === nextFac);
+              if (nextProgs[0]) setProgrammeId(nextProgs[0].id);
+            }}
+            className="mt-1.5 w-full rounded-[var(--radius-md)] border border-border bg-bg px-3.5 py-2.5 text-sm text-text"
+          >
+            {AIHER_FACULTIES.map((fac) => (
+              <option key={fac.id} value={fac.id}>
+                {fac.name} ({fac.short_name})
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="programme-select" className="block text-sm font-medium text-text">
+              Programme
+            </label>
+            <select
+              id="programme-select"
+              value={activeProgramme?.id ?? ""}
+              onChange={(e) => setProgrammeId(e.target.value)}
+              className="mt-1.5 w-full rounded-[var(--radius-md)] border border-border bg-bg px-3.5 py-2.5 text-sm text-text"
+            >
+              {facultyProgrammes.map((prog) => (
+                <option key={prog.id} value={prog.id}>
+                  {prog.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="term-select" className="block text-sm font-medium text-text">
+              {activeProgramme?.term_type === "professional_year" ? "Professional Year" : "Term / Semester"}
+            </label>
+            <select
+              id="term-select"
+              value={termId}
+              onChange={(e) => setTermId(e.target.value)}
+              className="mt-1.5 w-full rounded-[var(--radius-md)] border border-border bg-bg px-3.5 py-2.5 text-sm text-text"
+            >
+              {programmeTerms.length > 0 ? (
+                programmeTerms.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.name}
+                  </option>
+                ))
+              ) : (
+                <option value="term-1">
+                  {activeProgramme?.term_type === "professional_year"
+                    ? "First Professional"
+                    : "Semester 1"}
+                </option>
+              )}
+            </select>
+          </div>
+        </div>
+
+        {isEngineeringProgramme(activeProgramme?.id) && (
+          <div>
+            <label htmlFor="branch-select" className="block text-sm font-medium text-text">
+              Engineering branch
+            </label>
           <select
             id="branch-select"
             value={branchId}
@@ -119,7 +203,8 @@ export function OnboardingForm({
               </option>
             ))}
           </select>
-        </div>
+          </div>
+        )}
 
         <div className="grid grid-cols-2 gap-4">
           <div>

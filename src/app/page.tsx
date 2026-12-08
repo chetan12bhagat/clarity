@@ -17,6 +17,8 @@ import {
 } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { AIHER_FACULTIES, AIHER_PROGRAMMES } from "@/lib/aiher-data";
+import { BRAND_CONFIG } from "@/lib/config/brand";
 
 const STEPS = [
   {
@@ -94,9 +96,15 @@ const FAQS = [
       "Yes. Clarity is completely free for engineering students—no paywalls, no ads, and no locked previous year papers.",
   },
   {
-    question: "Which colleges and branches?",
+    question: "Which programmes are covered?",
     answer:
-      "Clarity starts with Computer, IT, Mechanical, Civil, Electrical, and E&TC engineering branches, with Computer Semester 4 fully seeded and new subjects added continuously.",
+      "All AIHER faculties—Medicine (MBBS, MD/MS), Dental (BDS, MDS), Ayurveda (BAMS), Physiotherapy (BPT), Nursing (B.Sc Nursing), Pharmacy (B.Pharm), Allied Health, and Engineering (FEAT)—with new subjects added progressively by faculty admins.",
+  },
+  {
+    question: "Is this an official AIHER app?",
+    answer: BRAND_CONFIG.OFFICIAL_APP
+      ? "Yes. Clarity is officially endorsed by Adani Institute of Higher Education and Research (AIHER), Sawangi (Meghe), Wardha."
+      : "Clarity is a student-run study resource for AIHER Wardha. It is not an official AIHER website unless stated otherwise.",
   },
   {
     question: "Can I upload papers?",
@@ -131,8 +139,7 @@ export default function LandingPage() {
               </h1>
 
               <p className="mt-5 max-w-lg text-base leading-relaxed text-text-muted sm:text-lg">
-                Every previous year paper, syllabus unit and practical for your branch, in one
-                calm place.
+                {BRAND_CONFIG.heroSubtext}
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -180,57 +187,93 @@ export default function LandingPage() {
                     className="h-60 w-full object-cover sm:h-72"
                   />
                 </div>
-                <article className="relative z-10 mx-2 -mt-10 rounded-3xl border border-border bg-surface p-6 shadow-clarity sm:mx-5 sm:p-7">
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-text-muted">
-                        <span className="rounded-full bg-surface-tinted px-2.5 py-0.5 font-mono text-text">
-                          CS401
-                        </span>
-                        <span>Computer Engineering</span>
-                        <span aria-hidden="true">·</span>
-                        <span>Semester 4</span>
+                <div className="relative z-10 mx-2 -mt-10 space-y-3 sm:mx-5">
+                  <article className="rounded-3xl border border-border bg-surface p-5 shadow-clarity sm:p-6">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <p className="text-xs font-medium text-text-muted">
+                          <span className="rounded-full bg-surface-tinted px-2 py-0.5 font-mono text-text">
+                            ANAT101
+                          </span>{" "}
+                          MBBS · First Professional
+                        </p>
+                        <h2 className="mt-1.5 font-heading text-xl font-semibold text-text">
+                          Human Anatomy
+                        </h2>
                       </div>
-                      <h2 className="mt-2.5 font-heading text-2xl font-semibold text-text sm:text-3xl">
-                        Operating Systems
-                      </h2>
+                      <Link
+                        href="/subjects/anatomy"
+                        className="rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent hover:bg-accent hover:text-accent-text"
+                      >
+                        Open sample
+                      </Link>
                     </div>
-                    <Link
-                      href="/subjects/operating-systems"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3.5 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-accent hover:text-accent-text"
-                    >
-                      Open sample
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-                  </div>
-
-                  <div className="mt-5 grid grid-cols-3 gap-3">
-                    <div className="rounded-2xl bg-surface-tinted p-3.5">
-                      <p className="text-lg font-semibold text-text">4</p>
-                      <p className="text-xs text-text-muted">Approved papers</p>
-                    </div>
-                    <div className="rounded-2xl bg-surface-tinted p-3.5">
-                      <p className="text-lg font-semibold text-text">5</p>
-                      <p className="text-xs text-text-muted">Syllabus units</p>
-                    </div>
-                    <div className="rounded-2xl bg-surface-tinted p-3.5">
-                      <p className="text-lg font-semibold text-text">2</p>
-                      <p className="text-xs text-text-muted">Lab practicals</p>
-                    </div>
-                  </div>
-
-                  <div className="mt-5 rounded-2xl border border-border bg-accent-soft p-4">
-                    <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
-                      <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                      Most repeated topics
+                    <p className="mt-2 text-xs text-text-muted">
+                      100-mark Paper I &amp; II · OSCE spotters · Brachial Plexus &amp; Thorax
                     </p>
-                    <p className="mt-1 text-sm text-text">
-                      Semaphores &amp; Banker&apos;s Algorithm (seen in 3 papers) · Paging &amp; Page
-                      Replacement (seen in 2 papers)
+                  </article>
+
+                  <article className="rounded-3xl border border-border bg-surface p-5 shadow-clarity sm:p-6">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <p className="text-xs font-medium text-text-muted">
+                          <span className="rounded-full bg-surface-tinted px-2 py-0.5 font-mono text-text">
+                            CS401
+                          </span>{" "}
+                          B.Tech Computer · Semester 4
+                        </p>
+                        <h2 className="mt-1.5 font-heading text-xl font-semibold text-text">
+                          Operating Systems
+                        </h2>
+                      </div>
+                      <Link
+                        href="/subjects/operating-systems"
+                        className="rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent hover:bg-accent hover:text-accent-text"
+                      >
+                        Open sample
+                      </Link>
+                    </div>
+                    <p className="mt-2 text-xs text-text-muted">
+                      70-mark End-Sem · 5 units · Most repeated: Semaphores &amp; Banker&apos;s
                     </p>
-                  </div>
-                </article>
+                  </article>
+                </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Every faculty, one place */}
+        <section className="border-t border-border bg-surface py-16 sm:py-20">
+          <div className="mx-auto max-w-[var(--container-max)] px-4 sm:px-6">
+            <div className="max-w-xl">
+              <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+                AIHER Wardha
+              </p>
+              <h2 className="mt-2 font-heading text-3xl font-semibold text-text sm:text-4xl">
+                Every faculty, one place.
+              </h2>
+            </div>
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {AIHER_FACULTIES.map((fac) => {
+                const count = AIHER_PROGRAMMES.filter((p) => p.faculty_id === fac.id).length;
+                return (
+                  <Link
+                    key={fac.id}
+                    href="/browse"
+                    className="rounded-2xl border border-border bg-surface-tinted/50 p-5 transition-colors hover:border-border-strong hover:bg-surface"
+                  >
+                    <p className="font-mono text-xs font-semibold text-accent">{fac.short_name}</p>
+                    <h3 className="mt-1.5 font-heading text-lg font-semibold text-text">
+                      {fac.name}
+                    </h3>
+                    <p className="mt-2 text-xs text-text-muted">
+                      {count} {count === 1 ? "programme" : "programmes"}
+                    </p>
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </section>

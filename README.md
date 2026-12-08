@@ -1,8 +1,22 @@
-# Clarity — Engineering Study Archive
+# Clarity | AIHER Wardha Study Companion
 
 **Tagline:** *Less hunting. More clarity.*
 
-Clarity is a calm, mobile-first study web app for engineering college students built with Next.js (App Router), TypeScript, Tailwind CSS, and Supabase. It organizes previous year question papers, versioned unit-by-unit syllabi, and lab practicals/viva banks by branch, semester, and subject, with offline PDF caching via a PWA service worker.
+Clarity is a calm, mobile-first study web app for **Adani Institute of Higher Education and Research (AIHER), Sawangi (Meghe), Wardha, Maharashtra**, serving both **medical** (MBBS, BDS, BAMS, BPT, Nursing, Pharmacy, Allied Health) and **engineering** (FEAT) students.
+
+## AIHER Branding & Logo Files
+
+Place your official logo files in `public/brand/`:
+- `public/brand/aiher-logo.svg` (or `.png`) — light mode logo (rendered at min `32px` height in the header)
+- `public/brand/aiher-logo-dark.svg` (optional) — dark mode logo
+
+If the logo files are not present, `<BrandLogo />` renders a clean `"AIHER"` text placeholder.
+
+### `OFFICIAL_APP` Flag
+In [`src/lib/config/brand.ts`](./src/lib/config/brand.ts), set `OFFICIAL_APP: true` once AIHER officially endorses the platform to hide the student-run disclaimer in the footer and FAQ.
+
+### Adding a Faculty or Programme
+Admins can manage faculties and programmes from `/admin/faculties` (or by inserting into `faculties`, `institutes`, `programmes`, and `terms` in Supabase).
 
 ## Features
 

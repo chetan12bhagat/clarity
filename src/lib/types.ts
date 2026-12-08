@@ -1,9 +1,52 @@
-export type UserRole = "student" | "contributor" | "admin";
+export type UserRole = "student" | "contributor" | "faculty_admin" | "admin";
+export type TermType = "semester" | "professional_year";
+export type PracticalType = "lab" | "osce" | "spotter";
 export type ExamType = "mid-sem" | "end-sem" | "re-exam";
 export type PaperStatus = "pending" | "approved" | "rejected";
 export type ReportStatus = "open" | "resolved" | "dismissed";
 export type BloomLevel = "Remember" | "Understand" | "Apply" | "Analyze";
 export type SubPart = "a" | "b" | "c";
+
+export interface Faculty {
+  id: string;
+  name: string;
+  short_name: string;
+  slug: string;
+}
+
+export interface Institute {
+  id: string;
+  faculty_id: string;
+  name: string;
+  short_name: string;
+}
+
+export interface Programme {
+  id: string;
+  faculty_id: string;
+  institute_id: string | null;
+  name: string;
+  slug: string;
+  term_type: TermType;
+  duration_terms: number;
+}
+
+export interface Term {
+  id: string;
+  programme_id: string;
+  name: string;
+  sort_order: number;
+}
+
+export interface PaperTemplate {
+  id: string;
+  programme_id: string;
+  name: string;
+  max_marks: number;
+  duration_minutes: number;
+  instructions: string[];
+  structure: Record<string, unknown>;
+}
 
 export interface College {
   id: string;

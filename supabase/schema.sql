@@ -5,8 +5,54 @@
 create extension if not exists "pgcrypto";
 
 -- -----------------------------------------------------------------------------
--- 1. Core Academic Hierarchy
+-- 1. AIHER Academic Hierarchy (Faculty > Institute > Programme > Term > Subject)
 -- -----------------------------------------------------------------------------
+
+create table if not exists public.faculties (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  short_name text not null,
+  slug text not null unique,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.institutes (
+  id uuid primary key default gen_random_uuid(),
+  faculty_id uuid not null references public.faculties(id) on delete cascade,
+  name text not null,
+  short_name text not null,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.programmes (
+  id uuid primary key default gen_random_uuid(),
+  faculty_id uuid not null references public.faculties(id) on delete cascade,
+  institute_id uuid references public.institutes(id) on delete set null,
+  name text not null,
+  slug text not null unique,
+  term_type text not null default 'semester' check (term_type in ('semester', 'professional_year')),
+  duration_terms int not null default 8,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.terms (
+  id uuid primary key default gen_random_uuid(),
+  programme_id uuid not null references public.programmes(id) on delete cascade,
+  name text not null,
+  sort_order int not null default 1,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.paper_templates (
+  id uuid primary key default gen_random_uuid(),
+  programme_id uuid not null references public.programmes(id) on delete cascade,
+  name text not null,
+  max_marks int not null default 70,
+  duration_minutes int not null default 150,
+  instructions jsonb not null default '[]'::jsonb,
+  structure jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now()
+);
 
 create table if not exists public.colleges (
   id uuid primary key default gen_random_uuid(),
@@ -30,7 +76,10 @@ create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   full_name text,
   email text,
-  role text not null default 'student' check (role in ('student', 'contributor', 'admin')),
+  role text not null default 'student' check (role in ('student', 'contributor', 'faculty_admin', 'admin')),
+  faculty_id uuid references public.faculties(id) on delete set null,
+  programme_id uuid references public.programmes(id) on delete set null,
+  term_id uuid references public.terms(id) on delete set null,
   branch_id uuid references public.branches(id) on delete set null,
   year int check (year between 1 and 5),
   semester int check (semester between 1 and 10),
@@ -46,7 +95,8 @@ create table if not exists public.profiles (
 
 create table if not exists public.subjects (
   id uuid primary key default gen_random_uuid(),
-  branch_id uuid not null references public.branches(id) on delete cascade,
+  term_id uuid references public.terms(id) on delete set null,
+  branch_id uuid references public.branches(id) on delete cascade,
   semester int not null check (semester between 1 and 10),
   code text not null,
   name text not null,

@@ -6,6 +6,9 @@ import type { RecentItem, StudyNote } from "@/lib/types";
 export type ColorSchemePref = "light dark" | "light" | "dark";
 
 interface LocalStudyState {
+  facultyId: string;
+  programmeId: string;
+  termId: string;
   branchId: string;
   year: number;
   semester: number;
@@ -21,6 +24,9 @@ interface LocalStudyState {
 }
 
 const DEFAULT_STUDY_STATE: LocalStudyState = {
+  facultyId: "fac-feat",
+  programmeId: "prog-btech",
+  termId: "term-btech-4",
   branchId: "22222222-0001-4000-8000-000000000001", // Computer Engineering
   year: 2,
   semester: 4,

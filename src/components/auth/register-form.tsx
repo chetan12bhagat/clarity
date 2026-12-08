@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Eye, EyeOff } from "lucide-react";
 import { createBrowserSupabase } from "@/lib/supabase/client";
+import { BrandLogo } from "@/components/brand-logo";
 import { ErrorState } from "@/components/ui/state-blocks";
 import type { Branch } from "@/lib/types";
 
@@ -112,6 +113,9 @@ export function RegisterForm({ branches }: { branches: Branch[] }) {
   return (
     <div className="mx-auto w-full max-w-md rounded-3xl border border-border bg-surface p-6 shadow-clarity sm:p-8">
       <div className="text-center">
+        <div className="mb-3 flex justify-center">
+          <BrandLogo size="auth" />
+        </div>
         <Link href="/" className="font-heading text-3xl font-semibold text-accent">
           Clarity
         </Link>

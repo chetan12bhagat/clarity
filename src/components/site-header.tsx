@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LogOut, Menu, WifiOff, X, Zap } from "lucide-react";
 import { createBrowserSupabase } from "@/lib/supabase/client";
+import { isEngineeringProgramme } from "@/lib/aiher-data";
+import { BrandLogo } from "./brand-logo";
 import { usePreferences } from "./preferences-provider";
 
 interface SiteHeaderProps {
@@ -17,7 +19,8 @@ export function SiteHeader({ variant = "app", userRole, userEmail }: SiteHeaderP
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { lowData, toggleLowData, isOnline } = usePreferences();
+  const { lowData, toggleLowData, isOnline, studyState } = usePreferences();
+  const showCodeLink = isEngineeringProgramme(studyState.programmeId);
 
   async function handleSignOut() {
     const supabase = createBrowserSupabase();
@@ -41,7 +44,7 @@ export function SiteHeader({ variant = "app", userRole, userEmail }: SiteHeaderP
     { href: "/home", label: "Home" },
     { href: "/browse", label: "Browse" },
     { href: "/search", label: "Search" },
-    { href: "/playground", label: "Code" },
+    ...(showCodeLink ? [{ href: "/playground", label: "Code" }] : []),
     { href: "/saved", label: "Bookmarks" },
     { href: "/upload", label: "Upload" },
     { href: "/admin", label: "Admin" },
@@ -65,9 +68,13 @@ export function SiteHeader({ variant = "app", userRole, userEmail }: SiteHeaderP
         <div className="flex items-center gap-8">
           <Link
             href={isLanding ? "/" : "/home"}
-            className="font-heading text-2xl font-medium tracking-tight text-accent transition-opacity hover:opacity-85"
+            className="flex items-center gap-3 transition-opacity hover:opacity-85"
           >
-            Clarity
+            <BrandLogo size="header" />
+            <span aria-hidden="true" className="h-5 w-px bg-border-strong" />
+            <span className="font-heading text-2xl font-medium tracking-tight text-accent">
+              Clarity
+            </span>
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">

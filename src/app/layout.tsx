@@ -24,11 +24,11 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Clarity — Less hunting. More clarity.",
-    template: "%s | Clarity",
+    default: "Clarity | AIHER Wardha study companion",
+    template: "%s | Clarity — AIHER Wardha",
   },
   description:
-    "Every previous year question paper, syllabus unit and practical for your engineering branch, in one calm place.",
+    "Previous year papers, syllabus and practicals for every medical and engineering programme at AIHER, in one calm place.",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,

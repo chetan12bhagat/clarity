@@ -13,9 +13,9 @@ import type {
 
 export const SEED_COLLEGE: College = {
   id: "11111111-1111-4111-8111-111111111111",
-  name: "Savitribai Phule Institute of Engineering & Technology",
-  short_name: "SPIET",
-  city: "Pune",
+  name: "Adani Institute of Higher Education and Research",
+  short_name: "AIHER",
+  city: "Sawangi (Meghe), Wardha, Maharashtra",
 };
 
 export const SEED_BRANCHES: Branch[] = [
@@ -137,6 +137,40 @@ export const SEED_SUBJECTS: Subject[] = [
       "Cengel & Boles — Thermodynamics: An Engineering Approach",
     ],
     download_count: 185,
+  },
+  {
+    id: "33333333-0005-4000-8000-000000000005",
+    branch_id: SEED_BRANCHES[0].id,
+    semester: 1,
+    code: "ANAT101",
+    name: "Human Anatomy (MBBS First Professional)",
+    slug: "anatomy",
+    credits: 6,
+    description:
+      "Gross anatomy of upper & lower limbs, thorax, abdomen, pelvis, head & neck, neuroanatomy, and histology.",
+    marking_scheme: "Paper I (100 Marks) + Paper II (100 Marks) + Practical / OSCE (100 Marks)",
+    reference_books: [
+      "B. D. Chaurasia — Human Anatomy (Vol. 1–4)",
+      "Vishram Singh — Textbook of Anatomy",
+    ],
+    download_count: 410,
+  },
+  {
+    id: "33333333-0006-4000-8000-000000000006",
+    branch_id: SEED_BRANCHES[0].id,
+    semester: 1,
+    code: "PHYS101",
+    name: "Human Physiology (MBBS First Professional)",
+    slug: "physiology",
+    credits: 6,
+    description:
+      "General physiology, nerve-muscle, blood, cardiovascular, respiratory, renal, GI, endocrine, and CNS physiology.",
+    marking_scheme: "Paper I (100 Marks) + Paper II (100 Marks) + Practical / OSPE (100 Marks)",
+    reference_books: [
+      "A. K. Jain — Textbook of Physiology",
+      "Guyton and Hall — Textbook of Medical Physiology",
+    ],
+    download_count: 355,
   },
 ];
 
@@ -708,5 +742,20 @@ export const SEED_PRACTICALS: Practical[] = [
     diagram_note: "TCP Handshake: Client --SYN--> Server --SYN,ACK--> Client --ACK--> Server",
     lab_manual_url: "/api/sample-pdf/cn-lab-manual-template",
     source_credit: "Department of Computer Engineering Lab Manual",
+  },
+  {
+    id: "88888888-0005-4000-8000-000000000005",
+    subject_id: "33333333-0005-4000-8000-000000000005",
+    experiment_number: 1,
+    title: "OSCE Station 1: Brachial Plexus & Axillary Artery Spotter",
+    aim: "Identify roots, trunks, divisions, cords, and terminal branches of the brachial plexus and trace Erb's point.",
+    theory:
+      "The brachial plexus (C5–T1) supplies the upper limb. Injury to the upper trunk (C5–C6) at Erb's point produces Erb-Duchenne palsy ('waiter's tip' deformity).",
+    procedure:
+      "1. Identify the specimen/prosection at the OSCE spotter station.\n2. Trace the lateral, medial, and posterior cords around the second part of the axillary artery.\n3. Answer the 2-minute clinical correlation question.",
+    sample_code: null,
+    diagram_note: "OSCE Spotter: [Roots C5-T1] -> [Trunks] -> [Divisions] -> [Cords] -> [Branches]",
+    lab_manual_url: "/api/sample-pdf/os-lab-manual-template",
+    source_credit: "JNMC Department of Anatomy — OSCE Guide",
   },
 ];

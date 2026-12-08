@@ -8,6 +8,7 @@ const ADMIN_LINKS = [
   { href: "/admin#queue-heading", label: "Uploads review" },
   { href: "/generate", label: "Papers & Generator" },
   { href: "/admin#curriculum-heading", label: "Subjects and syllabus" },
+  { href: "/admin/faculties", label: "Faculties and programmes" },
   { href: "/admin/users", label: "Users and roles" },
   { href: "/admin#reports-heading", label: "Reports" },
   { href: "/admin/audit", label: "Audit log" },

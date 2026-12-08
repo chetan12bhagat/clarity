@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Eye, EyeOff, ShieldCheck } from "lucide-react";
 import { createBrowserSupabase } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { BrandLogo } from "@/components/brand-logo";
 import { ErrorState } from "@/components/ui/state-blocks";
 
 type LoginTab = "student" | "admin";
@@ -185,6 +186,9 @@ export function LoginForm() {
   return (
     <div className="mx-auto w-full max-w-md rounded-3xl border border-border bg-surface p-6 shadow-clarity sm:p-8">
       <div className="text-center">
+        <div className="mb-3 flex justify-center">
+          <BrandLogo size="auth" />
+        </div>
         <Link href="/" className="font-heading text-3xl font-semibold text-accent">
           Clarity
         </Link>
